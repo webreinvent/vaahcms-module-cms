@@ -62,7 +62,7 @@ const useVaah = vaah();
              <Column field="updated_at"
                      header="Updated"
                      v-if="store.isContentStructure()"
-                     style="width:90px;"
+                     style="width:140px;"
                      :sortable="true"
              >
                  <template #body="prop">

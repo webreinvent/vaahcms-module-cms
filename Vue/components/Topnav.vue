@@ -2,7 +2,7 @@
 import {reactive, ref} from 'vue';
 import { useRootStore } from '../stores/root'
 
-import Menubar from 'primevue/menubar';
+import Menubar from 'openvue/menubar';
 const root = useRootStore();
 const inputs = {
 }

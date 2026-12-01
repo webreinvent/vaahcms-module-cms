@@ -9,6 +9,19 @@ const pathSrc = path.resolve(__dirname, './')
 
 // https://vitejs.dev/config/
 export default defineConfig({
+    /* OpenVue's InputNumber uses BigInt literals (0n) for exact decimal
+       arithmetic. Vite 3's dev dependency optimizer hard-codes the
+       ESBUILD "modules" target (chrome87/edge88/es2020/firefox78/safari13)
+       regardless of build.target, and safari13 predates BigInt — so the
+       optimizer refuses to pre-bundle openvue and the dev server crashes on
+       startup. build.target:"esnext" below only covers the production build,
+       so override the optimizer's target to match it. (esbuildOptions is
+       spread after the optimizer's hard-coded target, so this override wins.) */
+    optimizeDeps: {
+        esbuildOptions: {
+            target: 'esnext',
+        },
+    },
     plugins: [
         vue(),
     ],

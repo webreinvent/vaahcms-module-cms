@@ -10,7 +10,7 @@ import Table from "./components/Table.vue";
 const store = useContentStore();
 const route = useRoute();
 
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "openvue/useconfirm";
 const confirm = useConfirm();
 
 

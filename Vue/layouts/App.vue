@@ -2,8 +2,8 @@
 import {vaah} from '../vaahvue/pinia/vaah.js'
 import {useRootStore} from '../stores/root.js'
 
-import { useToast } from "primevue/usetoast";
-import { useConfirm } from "primevue/useconfirm";
+import { useToast } from "openvue/usetoast";
+import { useConfirm } from "openvue/useconfirm";
 
 const toast = useToast();
 const confirm = useConfirm();
