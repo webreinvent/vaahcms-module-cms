@@ -92,12 +92,12 @@ const useVaah = vaah();
                     header="Is Published">
 
                 <template #body="prop">
-                    <InputSwitch v-model.bool="prop.data.is_published"
+                    <ToggleSwitch v-model.bool="prop.data.is_published"
                                  data-testid="blocks-is_published"
                                  v-bind:false-value="0"  v-bind:true-value="1"
                                  class="p-inputswitch-sm"
                                  @input="store.toggleIsPublished(prop.data)">
-                    </InputSwitch>
+                    </ToggleSwitch>
                 </template>
 
             </Column>

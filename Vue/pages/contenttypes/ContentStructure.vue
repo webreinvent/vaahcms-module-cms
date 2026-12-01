@@ -78,7 +78,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                         <div class="w-full flex justify-content-between align-items-center mb-2">
                             <h4 class="font-semibold">{{item.name}}</h4>
                             <div class="flex align-items-center">
-                                <InputSwitch v-model="item.is_repeatable"
+                                <ToggleSwitch v-model="item.is_repeatable"
                                              class="is-small"
                                              v-bind:false-value="0"
                                              v-bind:true-value="1"
@@ -140,6 +140,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                                              data-scrollselectors=".p-datatable-wrapper" pv_id_6="">
                                             <div class="p-datatable-wrapper">
                                                 <table role="table" class="p-datatable-table p-component p-datatable-striped">
+                                                    <tbody>
 
                                                     <tr v-if="!store.assets.non_repeatable_fields.includes(element.type.slug)">
                                                         <td>
@@ -147,7 +148,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                                                         </td>
 
                                                         <td>
-                                                            <InputSwitch v-model="element.is_repeatable"
+                                                            <ToggleSwitch v-model="element.is_repeatable"
                                                                          class="is-small"
                                                                          v-bind:false-value="0"
                                                                          v-bind:true-value="1" data-testid="contenttype-group_field_repeatable"
@@ -161,7 +162,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                                                         </td>
 
                                                         <td class="py-1">
-                                                            <InputSwitch  v-bind:false-value="0"
+                                                            <ToggleSwitch  v-bind:false-value="0"
                                                                          v-bind:true-value="1"
                                                                          data-testid="contenttype-group_field_searchable"
                                                                          v-model="element.is_searchable"
@@ -217,7 +218,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                                                                 </template>
 
                                                                 <template v-else-if="meta_index === 'option'">
-                                                                    <Chips  v-model="element.meta[meta_index]"
+                                                                    <InputChips  v-model="element.meta[meta_index]"
                                                                             placeholder="Add a tag"
                                                                             aria-close-label="Delete this option"
                                                                             class="w-full"
@@ -227,7 +228,7 @@ const onSelectType = (field,data,group_index,field_index) => {
 
                                                                 <template v-else-if="meta_index === 'type'
                                                                 && (store && store.assets && store.assets.content_relations)">
-                                                                    <Dropdown v-model="element.meta[meta_index]"
+                                                                    <Select v-model="element.meta[meta_index]"
                                                                               :options="store.assets.content_relations"
                                                                               optionLabel="name"
                                                                               optionValue="name"
@@ -259,6 +260,7 @@ const onSelectType = (field,data,group_index,field_index) => {
                                                             </td>
                                                         </tr>
                                                     </template>
+                                                    </tbody>
                                                 </table>
                                             </div>
                                         </div>

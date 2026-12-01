@@ -74,64 +74,55 @@ const toggleFormMenu = (event) => {
                                                   placeholder="Search..."
                                                   inputClass="p-inputtext-sm"/>
                                 </div>
-                                <Accordion :multiple="true"
-                                           :activeIndex="store.active_index" id="accordionTabContainer"
+                                <Accordion :value="store.active_index"
+                                           @update:value="store.active_index = $event"
+                                           :multiple="true" id="accordionTabContainer"
                                            class="is-small"
                                 >
-                                    <AccordionTab :pt="{ root: 'mb-2' }">
-                                        <template class="p-3" #header>
+                                    <AccordionPanel :value="0" :pt="{ root: 'mb-2' }">
+                                        <AccordionHeader>
                                             <div class="w-full">
                                                 <div>
                                                     <h5 class="font-semibold text-xs">Content Fields</h5>
                                                 </div>
                                             </div>
-                                        </template>
-                                        <Message severity="info"
-                                                 class="my-0"
-                                                 :pt="{
-                                                    wrapper: {
-                                                        class: 'justify-content-between py-1'
-                                                    },
-                                                    text: {
-                                                        class: 'flex-grow-1'
-                                                    }
-                                                 }"
-                                        >
-                                            <span class="font-normal">These fields can be managed from "Content Types" sections.</span>
-                                        </Message>
-
-                                        <div v-if="store.item.content_form_groups">
-                                            <ContentFields :groups="store.item.content_form_groups"/>
-                                        </div>
-
-
-                                    </AccordionTab>
-                                    <AccordionTab >
-                                        <template #header>
+                                        </AccordionHeader>
+                                        <AccordionContent>
+                                            <Message severity="info" class="my-0"
+                                                     :pt="{
+                                                         wrapper: { class: 'justify-content-between py-1' },
+                                                         text: { class: 'flex-grow-1' }
+                                                     }">
+                                                <span class="font-normal">These fields can be managed from "Content Types" sections.</span>
+                                            </Message>
+                                
+                                            <div v-if="store.item.content_form_groups">
+                                                <ContentFields :groups="store.item.content_form_groups"/>
+                                            </div>
+                                        </AccordionContent>
+                                    </AccordionPanel>
+                                    <AccordionPanel :value="1">
+                                        <AccordionHeader>
                                             <div class="w-full">
                                                 <div>
                                                     <h5 class="font-semibold text-xs">Template Fields</h5>
                                                 </div>
                                             </div>
-                                        </template>
-                                        <Message severity="info"
-                                                 class="my-0"
-                                                 :pt="{
-                                                    wrapper: {
-                                                        class: 'justify-content-between py-1'
-                                                    },
-                                                    text: {
-                                                        class: 'flex-grow-1'
-                                                    }
-                                                 }"
-                                        >
-                                            <span class="font-normal">These fields required for the theme page template.</span>
-                                        </Message>
-
-                                        <div v-if="store.item.template_form_groups">
-                                            <TemplateFields :groups="store.item.template_form_groups"/>
-                                        </div>
-                                    </AccordionTab>
+                                        </AccordionHeader>
+                                        <AccordionContent>
+                                            <Message severity="info" class="my-0"
+                                                     :pt="{
+                                                         wrapper: { class: 'justify-content-between py-1' },
+                                                         text: { class: 'flex-grow-1' }
+                                                     }">
+                                                <span class="font-normal">These fields required for the theme page template.</span>
+                                            </Message>
+                                
+                                            <div v-if="store.item.template_form_groups">
+                                                <TemplateFields :groups="store.item.template_form_groups"/>
+                                            </div>
+                                        </AccordionContent>
+                                    </AccordionPanel>
                                 </Accordion>
                             </div>
                         </div>
@@ -203,7 +194,7 @@ const toggleFormMenu = (event) => {
                 </VhField>
                 <VhField label="Status" class="mb-2" labelClass="text-xs col-12 mb-2 md:col-3 md:mb-0"
                          valueClass="col-12 md:col-9">
-                    <Dropdown v-model="store.item.status"
+                    <Select v-model="store.item.status"
                               :options="store.assets.content_type.content_statuses"
                               optionLabel="name"
                               optionValue="name"
@@ -213,7 +204,7 @@ const toggleFormMenu = (event) => {
                 </VhField>
                 <VhField label="Theme" class="mb-2" labelClass="text-xs col-12 mb-2 md:col-3 md:mb-0"
                          valueClass="col-12 md:col-9">
-                    <Dropdown v-model="store.item.vh_theme_id"
+                    <Select v-model="store.item.vh_theme_id"
                               :options="store.assets.themes"
                               optionLabel="name"
                               optionValue="id"
@@ -227,7 +218,7 @@ const toggleFormMenu = (event) => {
                          v-if="store.active_theme && store.item.vh_theme_id"
                          labelClass="text-xs col-12 mb-2 md:col-3 md:mb-0"
                          valueClass="col-12 md:col-9">
-                    <Dropdown v-model="store.item.vh_theme_template_id"
+                    <Select v-model="store.item.vh_theme_template_id"
                               :options="store.active_theme.templates"
                               optionLabel="name"
                               optionValue="id"

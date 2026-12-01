@@ -171,7 +171,7 @@ const toggleFormMenu = (event) => {
 
                 <VhField label="Is Published" class="mb-2" labelClass="line-height-2 text-xs col-12 mb-2 md:col-3 md:mb-0"
                          valueClass="col-12 md:col-9">
-                    <InputSwitch v-bind:false-value="0"
+                    <ToggleSwitch v-bind:false-value="0"
                                  v-bind:true-value="1"
                                  class="is-small"
                                  name="contenttypes-is_published"
@@ -180,7 +180,7 @@ const toggleFormMenu = (event) => {
                 </VhField>
                 <VhField label="Is Comments Allowed" class="mb-2" labelClass="line-height-2 text-xs col-12 mb-2 md:col-3 md:mb-0"
                          valueClass="col-12 md:col-9">
-                    <InputSwitch v-bind:false-value="0"
+                    <ToggleSwitch v-bind:false-value="0"
                                  v-bind:true-value="1"
                                  class="is-small"
                                  name="contenttypes-is_commentable"

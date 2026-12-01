@@ -50,7 +50,7 @@ function () {
      * store Item
      */
     Route::put('/item/{id}/store', 'MenusController@postStore')
-        ->name('vh.backend.cms.menus.item');
+        ->name('vh.backend.cms.menus.item.store');
     /**
      * Update Item
      */

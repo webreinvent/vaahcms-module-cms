@@ -10,7 +10,7 @@ const store = useContentTypeStore();
 <template>
     <div>
 
-        <Sidebar v-model:visible="store.show_filters"
+        <Drawer v-model:visible="store.show_filters"
                  position="right">
 
             <VhFieldVertical >
@@ -153,7 +153,7 @@ const store = useContentTypeStore();
             </VhFieldVertical>
 
 
-        </Sidebar>
+        </Drawer>
 
     </div>
 </template>

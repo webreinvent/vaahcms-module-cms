@@ -46,14 +46,14 @@ onMounted(async () => {
                 <div class="mb-2">
 
                     <h5>Theme</h5>
-                    <Dropdown v-model="store.query.vh_theme_id"
+                    <Select v-model="store.query.vh_theme_id"
                               :options="store.assets.themes"
                               optionLabel="name" optionValue="id"
                               data-testid="menus-theme"
                               class="w-full is-small"
                               @change="store.setActiveTheme"
                               placeholder="Select a Theme" >
-                    </Dropdown>
+                    </Select>
                 </div>
 
                 <div class="mb-2" v-if="store.active_theme">
@@ -61,14 +61,14 @@ onMounted(async () => {
                     <h5>Location</h5>
 
                     <div class="p-inputgroup">
-                        <Dropdown v-model="store.query.vh_theme_location_id"
+                        <Select v-model="store.query.vh_theme_location_id"
                                   :options="store.active_theme.locations"
                                   optionLabel="name" optionValue="id"
                                   @change="store.setActiveLocation"
                                   data-testid="menus-item_location"
                                   placeholder="Select a Location"
                                   class="is-small">
-                        </Dropdown>
+                        </Select>
                         <Button :disabled="!store.query.vh_theme_location_id
                                 || !store.active_theme.locations"
                                 @click="store.copyLocationCode"
@@ -86,14 +86,14 @@ onMounted(async () => {
                 && store.active_location.menus.length > 0">
 
                     <h5>Menu</h5>
-                    <Dropdown v-model="store.query.vh_menu_id"
+                    <Select v-model="store.query.vh_menu_id"
                               :options="store.active_location.menus"
                               optionLabel="name" optionValue="id"
                               class="w-full is-small"
                               data-testid="menus-menu_item"
                               @change="store.setActiveMenu"
                               placeholder="Select a Theme" >
-                    </Dropdown>
+                    </Select>
                 </div>
 
 
